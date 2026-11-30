@@ -1,0 +1,6 @@
+sim
+pipeline.vcd
+*.wlf
+*.jou
+*.log
+.Xil/
