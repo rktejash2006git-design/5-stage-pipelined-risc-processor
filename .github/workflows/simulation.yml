@@ -1,0 +1,22 @@
+name: Verilog Simulation
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  simulate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y iverilog
+      - name: Run simulation
+        run: |
+          set -o pipefail
+          make test 2>&1 | tee simulation.log
+          grep -F 'PASS: all directed checks' simulation.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: risc-simulation
+          path: |
+            simulation.log
+            pipeline.vcd
