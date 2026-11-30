@@ -47,3 +47,9 @@ The directed testbench covers arithmetic, forwarding, load-use stalling, load/st
 ## Author
 
 RK Tejash — ECE undergraduate, SRM IST
+
+## GitHub Actions
+
+[![Verilog Simulation](https://github.com/rktejash2006git-design/5-stage-pipelined-risc-processor/actions/workflows/simulation.yml/badge.svg)](https://github.com/rktejash2006git-design/5-stage-pipelined-risc-processor/actions/workflows/simulation.yml)
+
+The workflow installs Icarus Verilog on a hosted Ubuntu runner and runs the self-checking testbench on pushes and pull requests. It can also be triggered manually. Download the `risc-simulation` artifact for the log and VCD waveform when generated. A passing run verifies only the included directed checks.
